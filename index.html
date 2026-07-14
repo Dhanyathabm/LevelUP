@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>LevelUp Quiz</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+</head>
+
+<body>
+
+    <div class="bubbles">
+
+        <span></span>
+        <span></span>
+        <span></span>
+        <span></span>
+        <span></span>
+        <span></span>
+        <span></span>
+        <span></span>
+
+    </div>
+
+    <!-- LOGIN PAGE -->
+
+    <div class="page" id="loginPage">
+
+        <div class="box">
+
+            <h1 class="logo">LevelUp</h1>
+
+            <p class="tagline">ScaleGuard for our Kids</p>
+
+            <form id="loginForm">
+
+                <input
+                type="email"
+                id="username"
+                placeholder="Email"
+                required>
+
+                <input
+                type="password"
+                id="password"
+                placeholder="Password"
+                required>
+
+                <button type="submit">
+                    Sign In
+                </button>
+
+            </form>
+
+        </div>
+
+    </div>
+
+    <!-- LEVEL PAGE -->
+
+    <div class="page hidden" id="levelPage">
+
+        <div class="box">
+
+            <h1 class="title">
+                Choose Difficulty
+            </h1>
+
+            <div class="level-buttons">
+
+                <button class="easy" onclick="startQuiz('easy')">
+                    🟢 Easy
+                </button>
+
+                <button class="medium" onclick="startQuiz('medium')">
+                    🟡 Medium
+                </button>
+
+                <button class="tough" onclick="startQuiz('tough')">
+                    🔴 Tough
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- QUIZ PAGE -->
+
+    <div class="page hidden" id="quizPage">
+
+        <div class="box">
+
+            <h2 id="questionNumber"></h2>
+
+            <div class="timer" id="timer">
+                10
+            </div>
+
+            <h1 id="question"></h1>
+
+            <div class="options">
+
+                <button id="optionA"
+                onclick="checkAnswer('A')"></button>
+
+                <button id="optionB"
+                onclick="checkAnswer('B')"></button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- RESULT PAGE -->
+
+    <div class="page hidden" id="resultPage">
+
+        <div class="box">
+
+            <h1 id="resultEmoji"></h1>
+
+            <h2 id="resultText"></h2>
+
+            <h3 id="scoreText"></h3>
+
+            <button onclick="restartQuiz()">
+                Restart Quiz
+            </button>
+
+        </div>
+
+    </div>
+
+    <!-- FIREBASE -->
+
+    <script type="module">
+
+        import { initializeApp }
+        from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+
+        import {
+            getAuth,
+            createUserWithEmailAndPassword,
+            signInWithEmailAndPassword
+        }
+        from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+
+        import {
+            getFirestore,
+            collection,
+            addDoc
+        }
+        from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+        // FIREBASE CONFIG
+
+        const firebaseConfig = {
+
+            apiKey: "AIzaSyCzt2cMkJxiYowwyluRO2atgrzfMt3azU4",
+
+            authDomain: "levelup-ad927.firebaseapp.com",
+
+            projectId: "levelup-ad927",
+
+            storageBucket: "levelup-ad927.firebasestorage.app",
+
+            messagingSenderId: "271685513977",
+
+            appId: "1:271685513977:web:b935968293c00fab866828"
+
+        };
+
+        // INITIALIZE APP
+
+        const app = initializeApp(firebaseConfig);
+
+        // AUTH
+
+        const auth = getAuth(app);
+
+        // FIRESTORE DATABASE
+
+        const db = getFirestore(app);
+
+        // GLOBAL ACCESS
+
+        window.auth = auth;
+
+        window.db = db;
+
+        window.collection = collection;
+
+        window.addDoc = addDoc;
+
+        window.createUserWithEmailAndPassword =
+        createUserWithEmailAndPassword;
+
+        window.signInWithEmailAndPassword =
+        signInWithEmailAndPassword;
+
+        console.log("Firebase Connected Successfully");
+
+    </script>
+
+    <!-- MAIN JS -->
+
+    <script src="script.js"></script>
+
+</body>
+
+</html>
